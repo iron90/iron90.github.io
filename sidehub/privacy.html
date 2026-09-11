@@ -34,19 +34,20 @@
 <body>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: June 24, 2026</p>
+    <p class="updated">Last updated: September 12, 2026</p>
 
-    <p>SideHub ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how our browser extension handles your data.</p>
+    <p>SideHub ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how the SideHub browser extension handles data while providing a browser side panel for user-added websites.</p>
 
     <h2>Data Collection</h2>
-    <p>SideHub does <strong>not</strong> collect, transmit, or share any personal data. The extension operates entirely on your local device.</p>
+    <p>SideHub does <strong>not</strong> collect, transmit, sell, or share personal data with us or third parties. The extension stores your configuration locally in Chrome and does not operate any analytics, tracking, advertising, or remote logging service.</p>
 
     <h2>Local Storage</h2>
     <p>SideHub stores the following data locally on your device using the browser's built-in storage API:</p>
     <ul>
       <li>Your list of added web apps and their URLs</li>
-      <li>Group names and organization preferences</li>
-      <li>Extension settings (e.g., compatibility mode per site)</li>
+      <li>Group names, colors, ordering, and organization preferences</li>
+      <li>Extension settings such as language, theme, runtime/sleep preferences, and backup files you export or import</li>
+      <li>Locally cached favicon URLs for websites you add</li>
     </ul>
     <p>This data never leaves your device and is automatically deleted when you uninstall the extension.</p>
 
@@ -54,25 +55,33 @@
     <ul>
       <li><strong>sidePanel</strong> — Displays the SideHub interface in the browser side panel.</li>
       <li><strong>storage</strong> — Saves your app list and preferences locally.</li>
-      <li><strong>tabs</strong> — Detects the current tab to enable "add current page" functionality.</li>
-      <li><strong>webRequest</strong> — Checks whether a website allows embedding in iframes (for compatibility mode detection).</li>
-      <li><strong>declarativeNetRequestWithHostAccess</strong> — Removes iframe restrictions for specific sites you manually enable in compatibility mode.</li>
+      <li><strong>tabs</strong> — Opens websites in normal tabs when needed, detects the current tab for "Use current page", observes favicon updates, and manages login handoff tabs.</li>
+      <li><strong>favicon</strong> — Retrieves favicons for websites you add so the side rail is recognizable.</li>
+      <li><strong>contextMenus</strong> — Adds an “Add to SideHub” item to the page and link context menus.</li>
+      <li><strong>webRequest</strong> — Observes embedded iframe navigations and load failures inside SideHub so the extension can provide back, refresh, and fallback behavior. It does not block or modify ordinary tab requests.</li>
+      <li><strong>declarativeNetRequestWithHostAccess</strong> — Applies session rules only for SideHub side-panel subframes of websites you add, to remove iframe-blocking <code>X-Frame-Options</code> and <code>Content-Security-Policy</code> headers so those sites can display in the panel. SideHub does not set User-Agent or mobile client hints, and does not modify ordinary browser tabs.</li>
+      <li><strong>scripting</strong> — Registers a navigation helper only for websites you have granted access to, so SideHub can keep certain links inside the side-panel frame. The helper does not run in ordinary top-level tabs.</li>
+      <li><strong>Optional host access to HTTP and HTTPS websites</strong> — Requested per website when you add or open a site. This lets SideHub load that site in the side panel, run the embedded-navigation helper, and remove iframe-blocking headers for that site only. SideHub does not request access to all websites at install time.</li>
     </ul>
+    <p>Host access is used only for websites you choose to add. SideHub does not use this access to build a browsing history, profile users, inject advertising, or transmit website content to us. It may read the current tab URL to prefill “Use current page”, update favicons, or finish a login handoff, but it does not store a browsing history.</p>
 
     <h2>Third-Party Services</h2>
     <p>SideHub does not use any third-party analytics, tracking, or advertising services.</p>
 
     <h2>Embedded Content</h2>
-    <p>When you add a website to SideHub, that website loads inside an iframe in the side panel. The embedded site's own privacy policy applies to any data it collects. SideHub does not interact with or modify the content of embedded sites.</p>
+    <p>When you add a website to SideHub, that website may load inside an iframe in the side panel. The embedded site's own privacy policy applies to any account, cookie, form, or browsing data handled by that site. After you grant access to that site, SideHub may run a small helper script in the side-panel iframe to keep certain navigations inside the frame or open known login/external-only destinations in a normal tab. SideHub may also remove iframe-blocking response headers on those side-panel subframes so the site can display there. Ordinary tabs are not modified.</p>
+
+    <h2>Remote Code</h2>
+    <p>SideHub does not download or execute remote extension code. Extension code is packaged with the extension. Websites you open inside SideHub load their own web content in the same way they would in a browser tab.</p>
 
     <h2>Changes to This Policy</h2>
     <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated date.</p>
 
     <h2>Contact</h2>
-    <p>If you have questions about this Privacy Policy, please open an issue on our <a href="https://github.com/iron90/SideBarExt">GitHub repository</a>.</p>
+    <p>If you have questions about this Privacy Policy, contact us at <a href="mailto:ichiryuu9005@gmail.com">ichiryuu9005@gmail.com</a>.</p>
 
     <hr>
-    <p style="color: #999; font-size: 0.8rem;">SideHub is an open-source browser extension. View the source code on <a href="https://github.com/iron90/SideBarExt">GitHub</a>.</p>
+    <p style="color: #999; font-size: 0.8rem;">SideHub browser extension. This policy is published at <a href="https://iron90.github.io/sidehub/privacy.html">iron90.github.io/sidehub/privacy.html</a>.</p>
   </div>
 </body>
 </html>
